@@ -236,7 +236,7 @@ footer{margin-top:34px;font-size:11px;color:var(--faint);font-family:var(--mono)
   <div class="eyebrow">
     <span id="hdrLeague">Rainbow Road Warriors · 12 teams</span>
     <span id="hdrWeek">Week 13</span>
-    <span class="sample">Synced Thu 12/3 · wk13 fixes queued</span>
+    <span class="sample">Synced Sun 12/13 · wk14, final reg-season week</span>
   </div>
   <h1>Blue Shell <span>Bait</span></h1>
   <div class="pulse" id="pulse"></div>
@@ -270,7 +270,7 @@ footer{margin-top:34px;font-size:11px;color:var(--faint);font-family:var(--mono)
 
 <section id="tab-league" class="hidden">
   <h2>Standings</h2>
-  <p class="hint">Through Week 12. 6–6 and 6th, the last playoff seed, but 9th of 12 in points (1019.16). Four 5–7 teams are one game back. PA and streaks weren't captured this cycle.</p>
+  <p class="hint">Through Week 13. 6–7 and 7th, one spot out. Paratroopa's holds the 6th seed at 6–7 on 15.88 more points. Week 14 is the last regular-season week. PA and streaks weren't captured this cycle.</p>
   <div class="tblwrap"><table id="standings"></table></div>
   <div class="panel" style="margin-top:14px">
     <h3>My weekly score vs league median</h3>
@@ -283,7 +283,7 @@ footer{margin-top:34px;font-size:11px;color:var(--faint);font-family:var(--mono)
   <h2>This week's board</h2>
   <div class="cards" id="scoreboard"></div>
   <h2>Power rankings</h2>
-  <p class="hint">Post-Week 12: ranked by points for only (PA not captured). Movement is vs post-Week 10.</p>
+  <p class="hint">Post-Week 13: ranked by points for only (PA not captured). Movement is vs post-Week 12.</p>
   <div class="tblwrap"><table id="power"></table></div>
 </section>
 
@@ -293,7 +293,7 @@ footer{margin-top:34px;font-size:11px;color:var(--faint);font-family:var(--mono)
   <div id="targets"></div>
   <details class="archive"><summary>Completed moves (<span id="doneN"></span>)</summary><ul class="tx" id="done"></ul></details>
   <h2>League transaction wire</h2>
-  <p class="hint">Every add, drop, and trade. Waivers are priority-based (rolling by standings, clear Tuesday) — you sit 5th in the standings.</p>
+  <p class="hint">Every add, drop, and trade. Waivers are priority-based (rolling by standings, clear Tuesday) — you sit 7th in the standings.</p>
   <ul class="tx" id="txfeed"></ul>
 </section>
 
@@ -315,7 +315,7 @@ footer{margin-top:34px;font-size:11px;color:var(--faint);font-family:var(--mono)
    Season numbers (standings, scores, projections, transactions) are SAMPLE
    until games are played and live data flows. */
 const LEAGUE = {
-  meta:{name:"Rainbow Road Warriors", size:12, week:13, myTeam:"t4"},
+  meta:{name:"Rainbow Road Warriors", size:12, week:14, myTeam:"t4"},
   teams:{
     t1:{name:"Beerio Cart fanatics"},
     t2:{name:"Peach's Predators"},
@@ -330,60 +330,69 @@ const LEAGUE = {
     t11:{name:"Princess Peach's Squad"},
     t12:{name:"Paratroopa's Peeps"}
   },
-  standings:[ // post-Week 12, per Yahoo (Thu 12/3 6:56pm) — W-L, seeds, PF verified. PA/streaks not captured (wk11 opponents' scores missing) except ours
-    {t:"t8", w:10,l:2, pf:1291.58, pa:null, strk:""},
-    {t:"t11",w:10,l:2, pf:1286.72, pa:null, strk:""},
-    {t:"t9", w:8, l:4, pf:1342.88, pa:null, strk:""},
-    {t:"t1", w:7, l:5, pf:1207.60, pa:null, strk:""},
-    {t:"t2", w:6, l:6, pf:1252.10, pa:null, strk:""},
-    {t:"t4", w:6, l:6, pf:1019.16, pa:null, strk:"W1"},
-    {t:"t7", w:5, l:7, pf:1151.20, pa:null, strk:""},
-    {t:"t3", w:5, l:7, pf:1123.42, pa:null, strk:"L1"},
-    {t:"t5", w:5, l:7, pf:1009.32, pa:null, strk:""},
-    {t:"t12",w:5, l:7, pf:989.34, pa:null, strk:""},
-    {t:"t10",w:3, l:9, pf:1086.26, pa:null, strk:""},
-    {t:"t6", w:2, l:10,pf:938.32, pa:null, strk:""}
+  standings:[ // post-Week 13, per Yahoo (Sun 12/13 12:24pm) — W-L, seeds, PF verified. PA/streaks not captured
+    {t:"t8", w:11,l:2, pf:1365.68, pa:null, strk:"W"},
+    {t:"t11",w:10,l:3, pf:1358.16, pa:null, strk:"W"},
+    {t:"t9", w:9, l:4, pf:1452.14, pa:null, strk:"W"},
+    {t:"t1", w:8, l:5, pf:1290.88, pa:null, strk:"W"},
+    {t:"t2", w:7, l:6, pf:1334.62, pa:null, strk:"W"},
+    {t:"t12",w:6, l:7, pf:1114.76, pa:null, strk:"W"},
+    {t:"t4", w:6, l:7, pf:1098.88, pa:null, strk:"L1"},
+    {t:"t7", w:5, l:8, pf:1214.12, pa:null, strk:"L"},
+    {t:"t3", w:5, l:8, pf:1195.62, pa:null, strk:"L"},
+    {t:"t5", w:5, l:8, pf:1092.34, pa:null, strk:"L"},
+    {t:"t10",w:4, l:9, pf:1201.92, pa:null, strk:"L"},
+    {t:"t6", w:2, l:11,pf:1039.20, pa:null, strk:"L"}
   ],
 
-  power:[ // post-Wk12: ranked by PF only (PA not captured this cycle); movement vs post-Wk10 ranks
-    {t:"t9", mv:0}, {t:"t8", mv:0}, {t:"t11", mv:0}, {t:"t2", mv:+1},
-    {t:"t1", mv:-1}, {t:"t7", mv:+1}, {t:"t3", mv:-1}, {t:"t10", mv:0},
-    {t:"t4", mv:0}, {t:"t5", mv:+1}, {t:"t12", mv:-1}, {t:"t6", mv:0}
+  power:[ // post-Wk13: ranked by PF only; movement vs post-Wk12 ranks
+    {t:"t9", mv:0}, {t:"t8", mv:0}, {t:"t11", mv:0}, {t:"t2", mv:0},
+    {t:"t1", mv:0}, {t:"t7", mv:0}, {t:"t10", mv:+1}, {t:"t3", mv:-1},
+    {t:"t12", mv:+2}, {t:"t4", mv:-1}, {t:"t5", mv:-1}, {t:"t6", mv:0}
   ],
-  myScores:[94.46, 69.52, 54.98, 129.88, 85.84, 93.98, 94.72, 66.88, 66.36, 86.04, 68.46, 108.04], // wk11 derived from PF delta (1019.16 − 842.66 − 108.04)
-  medians: [98.30, 100.66, 90.71, 96.52, null, null, 92.02, 83.34, 84.75, 103.22, null, null],
-  benchLeak:[27.4, 7.1, 8.1, 7.6, null, 3.6, 5.6, 10.0, 22.3, 4.1, null, 9.1],  // wk12: Caleb 25.30 (BN) over Stroud 24.54; Evans 3.90 (BN) over Moore 1.50; Mason 12.50 (BN) over Judkins 6.60 at flex; optimal 117.10  // wk11 box not captured  // wk10: Shakir 5.50 (BN) over Brown 2.70; Marks 6.50 (BN) over White 5.20 at flex; optimal 90.14  // wk9: Stroud 36.36 (BN) over Caleb 16.76 = 19.6; optimal 88.66  // wk8 optimal 76.88  // wk4 optimal 137.48 vs 129.88  // wk3 optimal 63.08 vs 54.98
-  matchup:{ // Week 13 vs Paratroopa's Peeps (10th, 5-7) — Thu 12/3 desk, before TNF (none of ours play Thu)
-    opp:"t12", myLive:0, oppLive:0, myProj:81.28, oppProj:76.12,
-    note:"Yahoo has us at 62.88 vs 76.12 (32%), but that counts two bye zeros: Taylor (IND) at RB and Mayer (LV) at TE. With the fixes below we project ~81.3, or ~84.3 if Evans is active. Paratroopa's has holes too: Derrick Henry (BAL bye) and Loveland (OUT) are both in their lineup, and Tate and Meyers are Q. This is an elimination game. A win makes us 7–6 and drops them to 5–8."
+  myScores:[94.46, 69.52, 54.98, 129.88, 85.84, 93.98, 94.72, 66.88, 66.36, 86.04, 68.46, 108.04, 79.72], // wk13 derived from PF delta (1098.88 − 1019.16), lost to Paratroopa's 125.42  // wk11 derived from PF delta (1019.16 − 842.66 − 108.04)
+  medians: [98.30, 100.66, 90.71, 96.52, null, null, 92.02, 83.34, 84.75, 103.22, null, null, 82.77], // wk13 median from PF deltas
+  benchLeak:[27.4, 7.1, 8.1, 7.6, null, 3.6, 5.6, 10.0, 22.3, 4.1, null, 9.1, null],  // wk13 box not captured  // wk12: Caleb 25.30 (BN) over Stroud 24.54; Evans 3.90 (BN) over Moore 1.50; Mason 12.50 (BN) over Judkins 6.60 at flex; optimal 117.10  // wk11 box not captured  // wk10: Shakir 5.50 (BN) over Brown 2.70; Marks 6.50 (BN) over White 5.20 at flex; optimal 90.14  // wk9: Stroud 36.36 (BN) over Caleb 16.76 = 19.6; optimal 88.66  // wk8 optimal 76.88  // wk4 optimal 137.48 vs 129.88  // wk3 optimal 63.08 vs 54.98
+  matchup:{ // Week 14 vs Double Dashers (12th, 2-11) — Sun 12/13 12:24pm desk. Final regular-season week. Mason already in (Thu MIN 10-9 @ NE).
+    opp:"t6", myLive:10.00, oppLive:6.54, myProj:97.05, oppProj:70.58,
+    note:"Yahoo: 97.05 vs 70.58, 80% to win. Mason already banked 10.00 Thursday; Double Dashers have Cousins (6.54) and Addison (6.00, bench) in. The lineup is already right. The math: a win plus a Paratroopa's loss puts us in. If Paratroopa's also wins, we tie them at 7–7 and they hold the tiebreak unless we outscore them by 16+ this week (and only if the tiebreak is points). A loss ends the season."
   },
-  scoreboard:[ // Week 13 — Thu 12/3 6:55pm, pre-kickoff; other pairings not captured
-    {a:"t4", b:"t12", ap:0, bp:0, apr:81.28, bpr:76.12}
+  scoreboard:[ // Week 14 — Sun 12/13 12:24pm, pre-1:00; other pairings not captured
+    {a:"t4", b:"t6", ap:10.00, bp:6.54, apr:97.05, bpr:70.58}
   ],
-  roster:{ // Week 13 — Yahoo as of Thu 12/3 6:55pm, with the desk's recommended lineup applied
+  roster:{ // Week 14 — Yahoo as of Sun 12/13 12:24pm (lineup already correct)
     starters:[
-      {slot:"QB", name:"Caleb Williams", team:"CHI", opp:"Sun 1:00 vs Jax", proj:18.38, status:"ok", flag:"SWAP: Caleb in, Stroud to bench. Close call. Both went off in wk12 (Caleb 25.30, Stroud 24.54). Yahoo has Caleb +1.3 at home; Stroud plays SNF at Pittsburgh. Lock 1:00 Sun."},
-      {slot:"RB", name:"Jordan Mason", team:"MIN", opp:"Sun 4:25 vs Car", proj:8.58, status:"ok", flag:"SWAP: Mason in for Jonathan Taylor (IND bye, 0.00). Scored 12.50 on our bench in wk12."},
-      {slot:"RB", name:"Kyle Monangai", team:"CHI", opp:"Sun 1:00 vs Jax", proj:6.19, status:"ok", flag:null},
-      {slot:"WR", name:"DJ Moore", team:"BUF", opp:"Sun 4:25 @ NE", proj:9.18, status:"ok", flag:"1.50 in wk12. Still the top WR projection on the roster, so he starts."},
-      {slot:"WR", name:"Khalil Shakir", team:"BUF", opp:"Sun 4:25 @ NE", proj:6.56, status:"ok", flag:"Swap to Evans (9.58) if Evans is ACTIVE at Sunday's ~11:30 inactives (he plays at 1:00 @ NYG). Shakir doesn't lock until 4:25, so there's time."},
-      {slot:"TE", name:"Tucker Kraft", team:"GB", opp:"Sun 1:00 @ NO", proj:6.68, status:"ok", flag:"SWAP: Kraft in for Mayer (LV bye, 0.00). Only 0.40 in wk12, but the best FA TE (Barner, 4.88) projects lower."},
-      {slot:"W/R/T", name:"Quinshon Judkins", team:"CLE", opp:"Sun 1:00 vs Cin", proj:9.32, status:"ok", flag:null},
-      {slot:"K", name:"Jake Bates", team:"DET", opp:"Sun 1:00 @ Atl", proj:8.80, status:"ok", flag:"Hold. 10.00 in wk12, and he outprojects every FA kicker (Lutz 8.81 is a tie)."},
-      {slot:"DEF", name:"Eagles D/ST", team:"PHI", opp:"Sun 4:05 @ Ari", proj:7.59, status:"ok", flag:"ADD (FA, verified on the wire at 6:55pm Thu). 7.59 vs the Lions' 5.75 @ Atl. The Lions scored 4.00 in wk12. No drop needed once Brown moves to IR."}
+      {slot:"QB", name:"Caleb Williams", team:"CHI", opp:"Sun 1:00 @ Mia", proj:19.78, status:"ok", flag:"Keep. 19.78 vs Stroud's 18.74 @ Was. Coin flip again; Miami's D ranks 18th vs QBs."},
+      {slot:"RB", name:"Kyle Monangai", team:"CHI", opp:"Sun 1:00 @ Mia", proj:14.83, status:"ok", flag:null},
+      {slot:"RB", name:"Jordan Mason", team:"MIN", opp:"Final W 10-9 @ NE", proj:8.35, status:"played", flag:"DONE: 10.00 (12-38-1 rushing). Locked."},
+      {slot:"WR", name:"DJ Moore", team:"BUF", opp:"Sun 8:20 @ GB", proj:8.56, status:"ok", flag:null},
+      {slot:"WR", name:"Khalil Shakir", team:"BUF", opp:"Sun 8:20 @ GB", proj:6.39, status:"ok", flag:"Swap to Evans (9.07) if Evans is ACTIVE at ~2:55pm inactives. Shakir doesn't lock until 8:20."},
+      {slot:"TE", name:"Tucker Kraft", team:"GB", opp:"Sun 8:20 vs Buf", proj:6.12, status:"ok", flag:"Over Mayer (4.11)."},
+      {slot:"W/R/T", name:"Jonathan Taylor", team:"IND", opp:"Sun 1:00 @ Phi", proj:14.98, status:"ok", flag:null},
+      {slot:"K", name:"Jake Bates", team:"DET", opp:"Sun 1:00 vs Ten", proj:9.35, status:"ok", flag:"Hold. Best FA kicker is Tucker at 8.52."},
+      {slot:"DEF", name:"Eagles D/ST", team:"PHI", opp:"Sun 1:00 vs Ind", proj:7.04, status:"ok", flag:"Keep over the Lions (6.31 vs Ten). Best FA D is the Ravens at 6.59."}
     ],
     bench:[
-      {slot:"BN", name:"Mike Evans", team:"SF", opp:"Sun 1:00 @ NYG", proj:9.58, status:"q", flag:"Q (Achilles). Was active in wk12 (3.90). No wk13 report found Thu night. Start him over Shakir only if he's active Sunday."},
-      {slot:"BN", name:"C.J. Stroud", team:"HOU", opp:"Sun 8:20 @ Pit", proj:17.08, status:"ok", flag:null},
-      {slot:"BN", name:"Lions D/ST", team:"DET", opp:"Sun 1:00 @ Atl", proj:5.75, status:"ok", flag:"Benched for the Eagles. Keep for wk14 until the matchups are known."},
-      {slot:"BN", name:"Woody Marks", team:"HOU", opp:"Sun 8:20 @ Pit", proj:5.93, status:"ok", flag:"Overdue drop, but there's no need yet: moving Brown to IR covers the Eagles add."},
-      {slot:"BN", name:"Rachaad White", team:"WAS", opp:"Sun 1:00 @ Ten", proj:3.28, status:"ok", flag:null},
-      {slot:"BN", name:"Jonathan Taylor", team:"IND", opp:"BYE", proj:0, status:"bye", flag:"BYE. Move to bench."},
-      {slot:"BN", name:"Michael Mayer", team:"LV", opp:"BYE", proj:0, status:"bye", flag:"BYE. Move to bench. Scored 13.30 in wk12 with Bowers out."},
-      {slot:"IR", name:"A.J. Brown", team:"NE", opp:"Sun 4:25 vs Buf", proj:0, status:"ir", flag:"MOVE TO IR. He's IR-tagged but sitting in a bench slot. Moving him frees the spot for the Eagles."}
+      {slot:"BN", name:"Mike Evans", team:"SF", opp:"Sun 4:25 vs LAR", proj:9.07, status:"q", flag:"Q (Achilles), 3rd straight week. DNP Wed/Thu, limited Fri. Decision ~90 min before 4:25. If active, he replaces Shakir."},
+      {slot:"BN", name:"C.J. Stroud", team:"HOU", opp:"Sun 1:00 @ Was", proj:18.74, status:"ok", flag:null},
+      {slot:"BN", name:"Woody Marks", team:"HOU", opp:"Sun 1:00 @ Was", proj:10.01, status:"ok", flag:null},
+      {slot:"BN", name:"Lions D/ST", team:"DET", opp:"Sun 1:00 vs Ten", proj:6.31, status:"ok", flag:null},
+      {slot:"BN", name:"Michael Mayer", team:"LV", opp:"Sun 4:05 vs LAC", proj:4.11, status:"ok", flag:null},
+      {slot:"BN", name:"Rachaad White", team:"WAS", opp:"Sun 1:00 vs Hou", proj:2.14, status:"ok", flag:"Drop candidate if you add Vaki (lowest projection on the roster)."},
+      {slot:"BN", name:"Quinshon Judkins", team:"CLE", opp:"Sun 1:00 vs Atl", proj:0, status:"o", flag:"OUT. Already benched."},
+      {slot:"IR", name:"A.J. Brown", team:"NE", opp:"Final L 9-10 vs Min", proj:0, status:"ir", flag:null}
     ]
   },
   transactions:[ // REAL league wire (waiver-priority league, no FAAB)
+    {d:"Dec 13", type:"add", who:"t3", txt:"Panthers D/ST", faab:null, drop:"Bengals D/ST"},
+    {d:"Dec 9", type:"add", who:"t8", txt:"Raiders D/ST", faab:null, drop:"49ers D/ST"},
+    {d:"Dec 9", type:"add", who:"t8", txt:"A. Estime (RB)", faab:null, drop:"K. Gainwell"},
+    {d:"Dec 9", type:"add", who:"t8", txt:"A. Richardson Sr. (QB)", faab:null, drop:"S. Darnold"},
+    {d:"Dec 9", type:"drop", who:"t3", txt:"N. Boerkircher (TE)", faab:null, drop:null},
+    {d:"Dec 9", type:"add", who:"t5", txt:"F. Mendoza (QB)", faab:null, drop:"M. Stafford"},
+    {d:"Dec 9", type:"add", who:"t1", txt:"Bears D/ST", faab:null, drop:"M. Lemon"},
+    {d:"Dec 9", type:"add", who:"t3", txt:"T. Higbee (TE)", faab:null, drop:"B. Knight"},
+    {d:"Dec 6", type:"add", who:"t10", txt:"P. Bryant (WR)", faab:null, drop:"C. Dike"},
     {d:"Dec 3", type:"add", who:"t1", txt:"S. Sanders (QB)", faab:null, drop:"A. Rodgers"},
     {d:"Dec 3", type:"add", who:"t1", txt:"M. Lemon (WR)", faab:null, drop:"T. Dell"},
     {d:"Dec 2", type:"add", who:"t2", txt:"J. Milton (QB)", faab:null, drop:"G. Smith"},
@@ -525,17 +534,16 @@ const LEAGUE = {
     {d:"Sep 8", type:"add", who:"t8", txt:"Titans D/ST", faab:null, drop:"Cowboys D/ST"},
     {d:"Sep 2", type:"add", who:"t1", txt:"Braelon Allen (NYJ · RB)", faab:null, drop:null}
   ],
-  targets:[ // Week 13 — Thu 12/3 desk; nothing of ours plays TNF, first lock Sun 1:00
-    {name:"A.J. Brown → IR slot", pos:"WR · NE", own:"on your bench, IR-tagged", bid:"Now · no lock issue",
-     why:"He's sitting in a bench spot. Moving him to IR opens a roster spot for the Eagles add without dropping anyone.", drop:"none"},
-    {name:"Eagles D/ST", pos:"DEF · PHI", own:"FA, 62% rostered", bid:"Now · free agent (before Sun 4:05)",
-     why:"7.59 @ Ari vs the Lions' 5.75 @ Atl, and the Lions scored 4.00 in wk12. Verified FA on the 6:55pm wire screenshot. Start the Eagles and bench the Lions.", drop:"none (uses Brown's bench spot)"},
-    {name:"Lineup swaps", pos:"4 moves", own:"your roster", bid:"Before Sun 1:00",
-     why:"① Mason in for Taylor (bye). ② Kraft in for Mayer (bye). ③ Caleb in for Stroud (18.38 vs 17.08, close). ④ Eagles in for the Lions. Projection 62.88 → ~81.3.", drop:"none"},
-    {name:"Evans vs Shakir", pos:"WR · Sunday check", own:"your bench", bid:"Sun ~11:30 inactives",
-     why:"Evans (Q, Achilles) projects 9.58 vs Shakir's 6.56. If he's active at 1:00 @ NYG, swap him in for Shakir, who locks at 4:25.", drop:"none"}
+  targets:[ // Week 14 — Sun 12/13 12:24pm desk; 1:00 lock
+    {name:"Evans vs Shakir", pos:"WR · Sunday check", own:"your bench", bid:"~2:55pm inactives",
+     why:"Evans (Q, Achilles) projects 9.07 vs Shakir's 6.39. If he's active for 4:25 vs LAR, swap him in for Shakir, who doesn't lock until 8:20.", drop:"none"},
+    {name:"Sione Vaki (optional stash)", pos:"RB · DET", own:"FA, 62% rostered, 206K adds", bid:"Before 1:00 (DET kicks off then)",
+     why:"Yahoo projects 13.46 with 15.6 carries vs Ten, which points to a big role this week (news not confirmed). He can't help this week: every RB/flex slot already projects higher or has played. It's a playoff stash, only worth it if we get in.", drop:"Rachaad White (2.14)"},
+    {name:"Hold everything else", pos:"QB · K · DEF", own:"your roster", bid:"—",
+     why:"Caleb 19.78 > Stroud 18.74. Bates 9.35 > every FA kicker. Eagles 7.04 > Ravens 6.59 (best FA D) > Lions 6.31.", drop:"none"}
   ],
   done:[ // completed moves, newest first
+    {d:"Wk13", txt:"A.J. Brown to IR, Eagles D/ST added, Mason/Kraft/Caleb in", why:"Per the wk13 desk. Lost 79.72–125.42 to Paratroopa's anyway (derived from PF)."},
     {d:"Wk12", txt:"Wk12 lineup (per Yahoo box): Monangai + Taylor at RB, Judkins flex, Mayer at TE; Mason, Caleb, Evans benched", why:"Logged from the wk12 box. No desk ran that week. The result was a 108.04–67.16 win over King Boo's."},
     {d:"Nov 20", txt:"Added Michael Mayer (TE), dropped Xavier Worthy · Wk11 lineup: Monangai at RB, Mason to FLEX, Shakir at WR (Kraft, White, Evans benched)", why:"Kraft's GB bye left our only TE slot at 0.00. Monangai is healthy after the CHI bye, and Evans (Achilles) has an SNF status that lands after Shakir locks. Projection 70.62 → ~76.6."},
     {d:"Nov 12", txt:"Wk10 lineup: Rachaad White to FLEX (Marks benched) before Thursday's 8:15 kickoff", why:"Marks's knee: limited Wed, DNP Thu, and Montgomery returned to practice. White is healthy and leads Washington's backfield. Projection 85.22 → 84.11, with the risk taken out."},
@@ -558,6 +566,16 @@ const LEAGUE = {
     {d:"Sep 17", txt:"Added Dontayvion Wicks · A.J. Brown to IR", why:"Free bench fill once Brown's IR opened a spot."}
   ],
   reports:[
+    {agent:"Sit/Start Analyst", when:"Sun 12/13 · Week 14 desk", lead:"Lineup is already right. 97.05 vs 70.58 (80%) against last-place Double Dashers. Win + Paratroopa's loss = playoffs.",
+     bullets:["DONE: Mason 10.00 Thursday (MIN won 10-9 at NE). Judkins (OUT) is already benched.",
+              "~2:55pm: Evans (Q, Achilles) gets a decision 90 min before 4:25 vs LAR. If active, he replaces Shakir (6.39 → 9.07). Shakir locks at 8:20, so there's room.",
+              "HOLDS: Caleb (19.78) over Stroud (18.74). Eagles D (7.04) over the Lions (6.31). Bates (9.35) over every FA kicker.",
+              "OPTIONAL: Sione Vaki (DET RB, 62% rostered, 206K adds, proj 13.46) as a playoff stash for Rachaad White. Must happen before 1:00. Doesn't change this week's score.",
+              "THE MATH: 6 make it. Predators (7-6) and Paratroopa's (6-7, 1114.76 PF) are the only teams we can pass. Win + Paratroopa's loss = in. Win + Paratroopa's win = 7–7 tie they likely hold (we lost to them wk13; PF gap 15.88). Loss = out."]},
+    {agent:"Week 13 Recap", when:"Sun 12/13", lead:"Lost 79.72–125.42 to Paratroopa's (both derived from PF). Fell from 6th to 7th at 6–7.",
+     bullets:["Box score not captured, so no leak number.",
+              "Paratroopa's 125.42 was the week's top score. The median was 82.77; we finished 7th of 12.",
+              "Wire Dec 6–13: CMC Kart grabbed Richardson, Estime and the Raiders D. Blue Shell Boyz dropped Stafford for Mendoza. King Boo's swapped the Bengals D for the Panthers this morning."]},
     {agent:"Sit/Start Analyst", when:"Thu 12/3 · Week 13 desk", lead:"Two bye zeros in the lineup (Taylor, Mayer). Fix them, add the Eagles D, and Caleb starts. Yahoo's 62.88 becomes ~81.3 vs 76.12. Elimination game.",
      bullets:["NOW: move A.J. Brown to the IR slot, then add the Eagles D/ST (FA) into the open bench spot. No drop needed. Start the Eagles (7.59 @ Ari) over the Lions (5.75 @ Atl; 4.00 in wk12).",
               "BYES: Mason in at RB for Taylor (8.58; 12.50 on our bench last week). Kraft in at TE for Mayer (6.68). The best FA TE is Barner at 4.88, so there's nothing to add.",
@@ -705,11 +723,11 @@ document.querySelectorAll('#tabs button').forEach(b=>{
 /* pulse strip */
 (function(){
   const chips=[
-    {k:"Record",v:`<span class="up">6–6</span>`,s:"6th (last seed) · W1 · beat King Boo's 108.04–67.16"},
-    {k:"Week 13",v:"81.3",s:"proj after fixes vs Paratroopa's 76.1 (Yahoo now: 62.9)"},
-    {k:"Lock",v:"1:00",s:"Sun · none of ours play TNF"},
-    {k:"Fix queue",v:"6",s:"Brown→IR, +Eagles D, Mason, Kraft, Caleb, Eagles in"},
-    {k:"Sun check",v:"11:30",s:"Evans active? → swap in for Shakir"}
+    {k:"Record",v:`<span class="down">6–7</span>`,s:"7th · L1 · lost 79.72–125.42 to Paratroopa's"},
+    {k:"Week 14",v:"97.1",s:"Yahoo proj vs Double Dashers 70.6 · 80% win"},
+    {k:"Lock",v:"1:00",s:"Sun · Mason already banked 10.00"},
+    {k:"To get in",v:"W + L",s:"we win AND Paratroopa's loses"},
+    {k:"Sun check",v:"2:55",s:"Evans active? → swap in for Shakir"}
   ];
   $('pulse').innerHTML=chips.map(c=>`<div class="chip"><div class="k">${c.k}</div><div class="v">${c.v}</div><div class="s">${c.s}</div></div>`).join('');
   $('hdrWeek').textContent='Week '+LEAGUE.meta.week;
